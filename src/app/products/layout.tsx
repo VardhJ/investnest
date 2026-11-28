@@ -5,7 +5,7 @@ import { investmentProducts } from '@/data/products';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata: Metadata = {
-  title: '16 Alternative Investment Types in India – Returns, Risk & Tax',
+  title: '16 Alternative Investments in India',
   description: 'Compare 16+ investment products in India: REITs, P2P lending, invoice discounting, fractional real estate, SARFAESI properties, mutual funds, and more. Expected returns, risk levels & tax guide.',
   alternates: { canonical: `${siteUrl}/products` },
   openGraph: {

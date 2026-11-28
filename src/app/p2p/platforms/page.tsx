@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { p2pPlatforms, getPlatformWatchdogMetrics } from '@/data/p2p-platforms';
+import NextSteps from '@/components/NextSteps';
 
 export default function P2PPlatformsPage() {
   const [search, setSearch] = useState('');
@@ -457,6 +458,33 @@ export default function P2PPlatformsPage() {
             <strong>Regulatory Disclaimer:</strong> All 28 entities listed hold an NBFC-P2P Certificate of Registration per the RBI registry. P2P lending carries 100% principal credit risk without DICGC insurance. Always verify latest board-approved NPA disclosures directly on the platform before lending.
           </div>
         </div>
+
+        <NextSteps
+          title="Before you lend on any P2P platform"
+          subtitle="P2P is unsecured credit with no deposit insurance. Work through the rules and the alternatives first."
+          links={[
+            {
+              href: '/learn/p2p-lending-guide',
+              label: 'P2P lending guide for lenders',
+              description: 'How the RBI model works, what you actually own, and where the credit risk sits.',
+            },
+            {
+              href: '/p2p/regulatory',
+              label: 'RBI rules and lender limits',
+              description: 'The ₹50 lakh exposure cap, escrow requirements and T+1 settlement rules.',
+            },
+            {
+              href: '/calculator',
+              label: 'Risk-adjusted yield comparison',
+              description: 'Compare P2P returns after defaults and tax against bonds, REITs and FDs.',
+            },
+            {
+              href: '/products/securitized-debt-sdi',
+              label: 'Securitised debt as an alternative',
+              description: 'Rated, pooled credit exposure with a different risk profile to P2P.',
+            },
+          ]}
+        />
       </div>
     </div>
   );

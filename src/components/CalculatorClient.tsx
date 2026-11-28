@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
+import NextSteps from '@/components/NextSteps';
 
 interface BenchmarkAsset {
   id: string;
@@ -449,6 +450,33 @@ export default function CalculatorClient() {
             </div>
           </div>
         </div>
+
+        <NextSteps
+          title="Turn the comparison into a shortlist"
+          subtitle="A yield is only useful if you can act on it. These live screens show what is actually available today."
+          links={[
+            {
+              href: '/properties',
+              label: 'Live bank auction deals',
+              description: 'Discounted SARFAESI inventory with reserve price and EMD dates.',
+            },
+            {
+              href: '/reits',
+              label: 'REIT and InvIT screener',
+              description: 'Post-tax distribution yield, occupancy, gearing and tenant quality.',
+            },
+            {
+              href: '/p2p/platforms',
+              label: 'P2P watchdog scorecard',
+              description: 'Audit escrow, NPA disclosure and compliance before lending.',
+            },
+            {
+              href: '/learn/tax-on-investments',
+              label: 'Tax rules for every asset class',
+              description: 'The 2026 slab, LTCG and NDCF treatment behind these numbers.',
+            },
+          ]}
+        />
       </div>
     </div>
   );

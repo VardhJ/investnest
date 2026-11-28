@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata: Metadata = {
-  title: 'Investment Education Hub – SARFAESI, REITs, P2P & More',
+  title: 'Investment Guides for India',
   description: 'Free investment education for Indian investors: SARFAESI bank auctions, REITs, P2P lending, invoice discounting, tax planning and more. Research articles by InvestNest.',
   alternates: { canonical: `${siteUrl}/learn` },
   openGraph: {

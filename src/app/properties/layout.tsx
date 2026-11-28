@@ -4,12 +4,12 @@ import JsonLd from '@/components/JsonLd';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata: Metadata = {
-  title: 'Bank Auction Properties India – Live SARFAESI Deals',
-  description: 'Browse 500+ bank-seized and SARFAESI auction properties across India. Filter by city, bank, property type and price. 15–30% below market value. Free discovery platform.',
+  title: 'Bank Auction Properties in India',
+  description: 'Browse live bank-seized and SARFAESI auction properties across India. Filter by city, bank, property type and price. 15-30% below market value.',
   alternates: { canonical: `${siteUrl}/properties` },
   openGraph: {
-    title: 'Bank Auction Properties India – Live SARFAESI Deals',
-    description: 'Browse 500+ bank auction properties. 15–30% below market. Filter by city, bank & type.',
+    title: 'Bank Auction Properties in India',
+    description: 'Browse live bank auction properties. 15-30% below market. Filter by city, bank and type.',
     images: [{ url: `${siteUrl}/og/default.png`, width: 1200, height: 630 }],
   },
 };

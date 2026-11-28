@@ -10,10 +10,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'InvestNest - Bank Auction Properties, REIT Screener & Alternative Investments India',
+    absolute: 'InvestNest: Bank Auctions, REITs & Alt Investments',
   },
   description:
-    'Discover bank-seized SARFAESI properties at 15-30% below market value, listed REITs/SM-REITs/InvITs with post-tax NDCF splits, and RBI NBFC-P2P watchdog scores. 100% free intelligence platform for Indian investors.',
+    'Screen live bank auction properties at 15-30% below market, compare post-tax REIT and InvIT yields, and audit all 28 RBI-registered P2P platforms.',
   alternates: {
     canonical: siteUrl,
   },

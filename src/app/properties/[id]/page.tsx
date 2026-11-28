@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { calculateDealScore } from '@/lib/dealScoring';
 import QuickAlertBox from '@/components/QuickAlertBox';
+import NextSteps from '@/components/NextSteps';
+import { findCityHub, findBankHub, cityHref, bankHref } from '@/data/hubs';
 import PropertyAnalyticsTracker from './PropertyAnalyticsTracker';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
@@ -51,6 +53,13 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
       ? effectiveMarketValue - property.reserve_price
       : null;
 
+  const cityHub = findCityHub(property.city);
+  const bankHub = findBankHub(property.bank);
+  const auctionDateObj = property.auction_date ? new Date(property.auction_date) : null;
+  const isExpired =
+    property.status === 'expired' ||
+    (auctionDateObj !== null && auctionDateObj.getTime() < Date.now());
+
   return (
     <div className="min-h-screen bg-slate-50 py-8 lg:py-12">
       {/* Fire-and-forget analytics tracker (client component, no SSR impact) */}
@@ -58,16 +67,62 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
-        <div className="mb-6 flex items-center gap-2 text-xs font-medium text-slate-500">
+        <div className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
           <Link href="/properties" className="hover:text-emerald-700 flex items-center gap-1">
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
             <span>All Auctions</span>
           </Link>
+          {cityHub && (
+            <>
+              <span>/</span>
+              <Link href={cityHref(cityHub.slug)} className="hover:text-emerald-700">
+                {cityHub.hub.name}
+              </Link>
+            </>
+          )}
+          {bankHub && (
+            <>
+              <span>/</span>
+              <Link href={bankHref(bankHub.slug)} className="hover:text-emerald-700">
+                {bankHub.hub.shortName}
+              </Link>
+            </>
+          )}
           <span>/</span>
           <span className="text-slate-800 font-semibold truncate max-w-xs">{property.title}</span>
         </div>
+
+        {isExpired && (
+          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-bold text-amber-900">This auction has closed</h2>
+                <p className="mt-0.5 text-xs text-amber-800 leading-relaxed">
+                  The bidding window for this notice has ended. The listing is kept for reference only.
+                  Active inventory in the same city and bank is linked below.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                {cityHub && (
+                  <Link
+                    href={cityHref(cityHub.slug)}
+                    className="px-3 py-2 rounded-xl bg-amber-900 text-white text-xs font-semibold hover:bg-amber-800 transition"
+                  >
+                    Live auctions in {cityHub.hub.name}
+                  </Link>
+                )}
+                <Link
+                  href="/properties"
+                  className="px-3 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-semibold hover:bg-amber-100 transition"
+                >
+                  All live auctions
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Top Header Card */}
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm mb-8">
@@ -258,6 +313,51 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
 
           {/* Sidebar */}
           <div className="space-y-6">
+            {(cityHub || bankHub) && (
+              <div className="bg-white rounded-2xl border border-slate-200 p-6">
+                <h3 className="text-base font-bold text-slate-900 mb-4">More auctions like this</h3>
+                <ul className="space-y-3 text-xs">
+                  {cityHub && (
+                    <li>
+                      <Link
+                        href={cityHref(cityHub.slug)}
+                        className="text-emerald-700 hover:underline font-medium flex items-center justify-between"
+                      >
+                        <span>All auctions in {cityHub.hub.name}</span>
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </Link>
+                    </li>
+                  )}
+                  {bankHub && (
+                    <li>
+                      <Link
+                        href={bankHref(bankHub.slug)}
+                        className="text-emerald-700 hover:underline font-medium flex items-center justify-between"
+                      >
+                        <span>All {bankHub.hub.shortName} auctions</span>
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </Link>
+                    </li>
+                  )}
+                  <li>
+                    <Link
+                      href="/properties"
+                      className="text-emerald-700 hover:underline font-medium flex items-center justify-between"
+                    >
+                      <span>Full national inventory</span>
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            )}
+
             <QuickAlertBox
               variant="sidebar"
               defaultCity={property.city || 'All India'}
@@ -336,6 +436,55 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
             </div>
           </div>
         </div>
+
+        <NextSteps
+          title={isExpired ? 'Find the next live auction' : 'Plan your bid before the EMD deadline'}
+          subtitle={
+            isExpired
+              ? 'This notice has closed. Use the links below to move to active inventory or run the numbers on a different asset.'
+              : 'Shortlist, verify and price the asset before you transfer money. These are the next steps buyers usually miss.'
+          }
+          links={[
+            ...(cityHub
+              ? [
+                  {
+                    href: cityHref(cityHub.slug),
+                    label: `More auctions in ${cityHub.hub.name}`,
+                    description: 'Live notices from every bank active in this city.',
+                  },
+                ]
+              : []),
+            ...(bankHub
+              ? [
+                  {
+                    href: bankHref(bankHub.slug),
+                    label: `All ${bankHub.hub.shortName} auctions`,
+                    description: 'Every active notice published by this lender.',
+                  },
+                ]
+              : []),
+            {
+              href: '/calculator',
+              label: 'Run the post-tax numbers',
+              description: 'Compare this purchase against an FD, REIT, bond or P2P after tax.',
+            },
+            {
+              href: '/learn/sarfaesi-title-check',
+              label: 'Title verification checklist',
+              description: 'The 30-year search and encumbrance checks to complete before bidding.',
+            },
+            {
+              href: '/learn/e-auction-participation',
+              label: 'E-auction participation guide',
+              description: 'Registration, EMD transfer and payment timelines in one place.',
+            },
+            {
+              href: '/properties',
+              label: 'Full national inventory',
+              description: 'Filter every live listing by city, bank, price and property type.',
+            },
+          ]}
+        />
       </div>
     </div>
   );

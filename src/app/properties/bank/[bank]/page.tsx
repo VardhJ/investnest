@@ -1,74 +1,17 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { Property } from '@/types';
 import PropertiesClient from '../../PropertiesClient';
 import JsonLd from '@/components/JsonLd';
+import NextSteps from '@/components/NextSteps';
+import { PROGRAMMATIC_BANKS, PROGRAMMATIC_CITIES, AUCTION_LEARN_GUIDES, bankHref, cityHref } from '@/data/hubs';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
-export const PROGRAMMATIC_BANKS: Record<
-  string,
-  { shortName: string; fullName: string; dbMatch: string; description: string }
-> = {
-  sbi: {
-    shortName: 'SBI',
-    fullName: 'State Bank of India (SBI)',
-    dbMatch: 'STATE BANK OF INDIA',
-    description:
-      'Browse active State Bank of India (SBI) SARFAESI e-auction residential flats, plots, commercial offices, and industrial assets across India.',
-  },
-  pnb: {
-    shortName: 'PNB',
-    fullName: 'Punjab National Bank (PNB)',
-    dbMatch: 'PUNJAB NATIONAL BANK',
-    description:
-      'Verified Punjab National Bank (PNB) foreclosed property auctions at 15-30% below circle and market valuations.',
-  },
-  'union-bank': {
-    shortName: 'Union Bank',
-    fullName: 'Union Bank of India',
-    dbMatch: 'UNION BANK OF INDIA',
-    description:
-      'Active Union Bank of India SARFAESI property auctions including residential apartments, houses, land, and godowns.',
-  },
-  'bank-of-baroda': {
-    shortName: 'Bank of Baroda',
-    fullName: 'Bank of Baroda (BoB)',
-    dbMatch: 'BANK OF BARODA',
-    description:
-      'Bank of Baroda (BoB) distressed property e-auctions across Mumbai, Gujarat, Delhi NCR, Bengaluru, and pan-India branches.',
-  },
-  'canara-bank': {
-    shortName: 'Canara Bank',
-    fullName: 'Canara Bank',
-    dbMatch: 'CANARA BANK',
-    description:
-      'Canara Bank SARFAESI e-auction notices for residential flats, independent houses, commercial shops, and industrial land.',
-  },
-  hdfc: {
-    shortName: 'HDFC',
-    fullName: 'HDFC Bank',
-    dbMatch: 'HDFC',
-    description:
-      'HDFC Bank seized residential and commercial properties available via public SARFAESI e-auction.',
-  },
-  icici: {
-    shortName: 'ICICI',
-    fullName: 'ICICI Bank',
-    dbMatch: 'ICICI',
-    description:
-      'ICICI Bank SARFAESI auction properties across major Indian metro and tier-2 cities.',
-  },
-  axis: {
-    shortName: 'Axis',
-    fullName: 'Axis Bank',
-    dbMatch: 'AXIS',
-    description:
-      'Axis Bank foreclosed residential and commercial properties listed for public bidding.',
-  },
-};
+export { PROGRAMMATIC_BANKS };
 
 export const revalidate = 300;
 
@@ -86,7 +29,7 @@ export async function generateMetadata({
   if (!info) return {};
 
   return {
-    title: `${info.fullName} Property Auctions - SARFAESI Seized Flats & Plots`,
+    title: `${info.shortName} Bank Auction Properties`,
     description: `${info.description} Compare reserve prices, EMD requirements, and estimated market discounts.`,
     alternates: {
       canonical: `${siteUrl}/properties/bank/${bankSlug.toLowerCase()}`,
@@ -179,6 +122,90 @@ export default async function BankPropertiesPage({
       <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
         <PropertiesClient initialProperties={initialProperties} initialBank={info.shortName} />
       </Suspense>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <section className="mt-2 rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="text-base font-bold text-slate-900">Learn before you bid in {info.shortName} auctions</h2>
+          <p className="mt-1 text-xs text-slate-500">
+            The same statutory process applies to every {info.shortName} sale notice. Read the relevant section before you register or transfer an EMD.
+          </p>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {AUCTION_LEARN_GUIDES.map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="group rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 hover:border-emerald-500/60 hover:bg-emerald-50/40 transition"
+              >
+                <span className="block text-xs font-bold text-slate-800 group-hover:text-emerald-700">
+                  {guide.label}
+                </span>
+                <span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">
+                  {guide.description}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-4 rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="text-base font-bold text-slate-900">Compare other bank auction hubs</h2>
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {Object.entries(PROGRAMMATIC_BANKS)
+              .filter(([slug]) => slug !== bankSlug.toLowerCase())
+              .map(([slug, bank]) => (
+                <Link
+                  key={slug}
+                  href={bankHref(slug)}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-emerald-500/60 hover:bg-emerald-50/40 hover:text-emerald-700 transition"
+                >
+                  {bank.shortName}
+                </Link>
+              ))}
+          </div>
+        </section>
+
+        <section className="mt-4 rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="text-base font-bold text-slate-900">Browse auctions by city</h2>
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {Object.entries(PROGRAMMATIC_CITIES).map(([slug, city]) => (
+              <Link
+                key={slug}
+                href={cityHref(slug)}
+                className="rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-emerald-500/60 hover:bg-emerald-50/40 hover:text-emerald-700 transition"
+              >
+                {city.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <NextSteps
+          title="Keep the analysis moving"
+          subtitle="Once you have shortlisted a property, stress test the numbers and the tax outcome before you bid."
+          links={[
+            {
+              href: '/calculator',
+              label: 'Post-tax yield comparator',
+              description: 'Compare this purchase against an FD, REIT, bond or P2P lending after tax.',
+            },
+            {
+              href: '/properties',
+              label: 'Full national auction inventory',
+              description: 'Filter every live listing by city, bank, reserve price and property type.',
+            },
+            {
+              href: '/reits',
+              label: 'REIT and InvIT screener',
+              description: 'Check whether a listed trust gives you better risk-adjusted income.',
+            },
+            {
+              href: '/p2p/platforms',
+              label: 'P2P watchdog scorecard',
+              description: 'Audit the 28 RBI-registered platforms before considering unsecured credit.',
+            },
+          ]}
+        />
+      </div>
     </>
   );
 }

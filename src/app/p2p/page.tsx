@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata = {
-  title: 'P2P Lending in India – Compare 28 RBI-Registered NBFC Platforms',
+  title: 'P2P Lending: 28 RBI Platforms',
   description: 'Discover and compare all 28 RBI-registered P2P lending platforms in India. Compare 10–18% returns, fees, default risk, and regulations. Free comparison tool.',
   alternates: { canonical: `${siteUrl}/p2p` },
   openGraph: {

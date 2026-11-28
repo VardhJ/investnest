@@ -1,88 +1,17 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { Property } from '@/types';
 import PropertiesClient from '../../PropertiesClient';
 import JsonLd from '@/components/JsonLd';
+import NextSteps from '@/components/NextSteps';
+import { PROGRAMMATIC_CITIES, PROGRAMMATIC_BANKS, AUCTION_LEARN_GUIDES, bankHref, cityHref } from '@/data/hubs';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
-export const PROGRAMMATIC_CITIES: Record<
-  string,
-  { name: string; state: string; igrSource: string; description: string }
-> = {
-  mumbai: {
-    name: 'Mumbai',
-    state: 'Maharashtra',
-    igrSource: 'Maharashtra IGR Ready Reckoner 2026',
-    description:
-      'Verified SARFAESI bank-seized residential flats, commercial offices, and industrial properties across Mumbai, Thane, and Navi Mumbai.',
-  },
-  delhi: {
-    name: 'Delhi',
-    state: 'Delhi NCR',
-    igrSource: 'Delhi Circle Rate 2026',
-    description:
-      'Distressed bank auction residential floors, commercial shops, and industrial plots across New Delhi and NCR.',
-  },
-  bangalore: {
-    name: 'Bangalore',
-    state: 'Karnataka',
-    igrSource: 'Karnataka Kaveri Guidance Value 2026',
-    description:
-      'Bank-seized apartments, villa plots, and IT corridor commercial properties auctioned by public and private banks in Bengaluru.',
-  },
-  hyderabad: {
-    name: 'Hyderabad',
-    state: 'Telangana',
-    igrSource: 'Telangana Registration Market Value 2026',
-    description:
-      'SARFAESI e-auction flats, commercial buildings, and open plots in Hyderabad, Secunderabad, and Ranga Reddy districts.',
-  },
-  chennai: {
-    name: 'Chennai',
-    state: 'Tamil Nadu',
-    igrSource: 'Tamil Nadu TNREGINET Guideline Value 2026',
-    description:
-      'Bank-foreclosed residential flats, industrial sheds, and plots across Chennai, Kancheepuram, and Tiruvallur.',
-  },
-  kolkata: {
-    name: 'Kolkata',
-    state: 'West Bengal',
-    igrSource: 'West Bengal IGR Circle Rate 2026',
-    description:
-      'Scheduled bank e-auction residential apartments, commercial units, and warehouses across Kolkata and Howrah.',
-  },
-  pune: {
-    name: 'Pune',
-    state: 'Maharashtra',
-    igrSource: 'Maharashtra IGR Ready Reckoner 2026',
-    description:
-      'Bank-seized residential flats, MIDC industrial units, and commercial spaces in Pune and Pimpri-Chinchwad.',
-  },
-  ahmedabad: {
-    name: 'Ahmedabad',
-    state: 'Gujarat',
-    igrSource: 'Gujarat Jantri Rate 2026',
-    description:
-      'SARFAESI bank auction tenements, commercial offices, and GIDC industrial properties in Ahmedabad and Gandhinagar.',
-  },
-  jaipur: {
-    name: 'Jaipur',
-    state: 'Rajasthan',
-    igrSource: 'Rajasthan DLC Rate 2026',
-    description:
-      'Distressed bank-seized residential plots, villas, and commercial properties across Jaipur.',
-  },
-  lucknow: {
-    name: 'Lucknow',
-    state: 'Uttar Pradesh',
-    igrSource: 'UP DM Circle Rate 2026',
-    description:
-      'Bank e-auction residential houses, plots, and commercial godowns across Lucknow.',
-  },
-};
+export { PROGRAMMATIC_CITIES };
 
 export const revalidate = 300;
 
@@ -100,8 +29,8 @@ export async function generateMetadata({
   if (!info) return {};
 
   return {
-    title: `Bank Auction Properties in ${info.name} (${info.state}) - SARFAESI Deals 15-30% Below Market`,
-    description: `${info.description} Compare reserve prices against ${info.igrSource} benchmarks and EMD dates.`,
+    title: `Bank Auction Properties in ${info.name}`,
+    description: `${info.description} Compare reserve prices against ${info.igrSource} benchmarks, EMD dates and active auction counts.`,
     alternates: {
       canonical: `${siteUrl}/properties/city/${citySlug.toLowerCase()}`,
     },
@@ -193,6 +122,65 @@ export default async function CityPropertiesPage({
       <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
         <PropertiesClient initialProperties={initialProperties} initialCity={info.name} />
       </Suspense>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <section className="mt-2 rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="text-base font-bold text-slate-900">Browse {info.name} auctions by bank</h2>
+          <p className="mt-1 text-xs text-slate-500">
+            Every public sector and private bank publishes its own sale notices. Pick a lender to see only its live inventory.
+          </p>
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {Object.entries(PROGRAMMATIC_BANKS).map(([slug, bank]) => (
+              <Link
+                key={slug}
+                href={bankHref(slug)}
+                className="rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-emerald-500/60 hover:bg-emerald-50/40 hover:text-emerald-700 transition"
+              >
+                {bank.shortName}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-4 rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="text-base font-bold text-slate-900">Explore bank auctions in other cities</h2>
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {Object.entries(PROGRAMMATIC_CITIES)
+              .filter(([slug]) => slug !== citySlug.toLowerCase())
+              .map(([slug, city]) => (
+                <Link
+                  key={slug}
+                  href={cityHref(slug)}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-emerald-500/60 hover:bg-emerald-50/40 hover:text-emerald-700 transition"
+                >
+                  {city.name}
+                </Link>
+              ))}
+          </div>
+        </section>
+
+        <NextSteps
+          title={`Before you bid in ${info.name}`}
+          subtitle="Auction purchases are as-is and legally final. Work through these guides before you transfer an EMD."
+          links={[
+            ...AUCTION_LEARN_GUIDES.slice(0, 4).map((guide) => ({
+              href: guide.href,
+              label: guide.label,
+              description: guide.description,
+            })),
+            {
+              href: '/calculator',
+              label: 'Compare the post-tax outcome',
+              description: 'Model rental yield, stamp duty drag and exit tax against an FD or REIT.',
+            },
+            {
+              href: '/properties',
+              label: 'See every live auction',
+              description: 'Filter the full national inventory by city, bank, price and property type.',
+            },
+          ]}
+        />
+      </div>
     </>
   );
 }

@@ -12,7 +12,7 @@ import re
 import json
 import time
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
@@ -542,6 +542,39 @@ def update_property_status(property_id, status):
         return False
 
 
+def expire_past_auctions():
+    """Mark active listings whose auction date has already passed as expired.
+
+    Expired notices stay accessible for reference but are excluded from the
+    sitemap and marked noindex by the detail page.
+    """
+    try:
+        headers = {
+            'apikey': SUPABASE_KEY,
+            'Authorization': f'Bearer {SUPABASE_KEY}',
+            'Content-Type': 'application/json',
+        }
+        cutoff = datetime.now(timezone.utc).isoformat()
+        resp = requests.patch(
+            f'{SUPABASE_URL}/rest/v1/properties',
+            headers=headers,
+            params={
+                'status': 'eq.active',
+                'auction_date': f'lt.{cutoff}',
+            },
+            json={'status': 'expired', 'updated_at': datetime.now().isoformat()},
+            timeout=60
+        )
+        if resp.status_code in (200, 204):
+            logger.info("Expired auctions with a past date")
+            return True
+        logger.warning(f"Failed to expire past auctions: {resp.status_code} {resp.text[:200]}")
+        return False
+    except Exception as e:
+        logger.error(f"Failed to expire past auctions: {e}")
+        return False
+
+
 def log_scrape(stats):
     """Log scrape results to scrape_logs table."""
     try:
@@ -986,6 +1019,10 @@ def main():
     )
     removed = []
     for p in existing:
+        # Only reconcile IBAPI rows. BAANKNET is disabled pending written
+        # permission, so its existing rows must not be expired by this pass.
+        if 'ibapi' not in (p.get('source_url') or '').lower():
+            continue
         alt_key = (
             (p.get('bank') or '').strip().upper(),
             (p.get('city') or '').strip().lower(),
@@ -996,7 +1033,7 @@ def main():
     logger.info(f"Found {len(removed)} removed properties (likely sold)")
 
     for prop in removed:
-        update_property_status(prop['id'], 'likely_sold')
+        update_property_status(prop['id'], 'expired')
 
     DB_COLUMNS = [
         'title', 'bank', 'branch', 'location', 'city', 'state', 'property_type',
@@ -1039,6 +1076,7 @@ def main():
     to_save = [normalize(p) for p in (new_props + updated_props)]
     logger.info(f"Saving {len(to_save)} properties ({len(new_props)} new, {len(updated_props)} updated)")
     save_properties(to_save)
+    expire_past_auctions()
 
     duration = (datetime.now() - start_time).total_seconds()
     stats = {

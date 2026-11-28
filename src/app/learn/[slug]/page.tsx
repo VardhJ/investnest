@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import QuickAlertBox from '@/components/QuickAlertBox';
+import NextSteps from '@/components/NextSteps';
 
 // Article metadata including dates (used for schema + sitemap accuracy)
 interface ArticleData {
@@ -2708,6 +2709,33 @@ export default async function LearnArticlePage({ params }: { params: Promise<{ s
             </Link>
           </div>
         </div>
+
+        <NextSteps
+          title="Put this guide to work"
+          subtitle="Reading is the easy part. These live tools turn the checklist into a shortlist and a number you can act on."
+          links={[
+            {
+              href: '/properties',
+              label: 'Browse live bank auctions',
+              description: 'Filter current SARFAESI inventory by city, bank, price and property type.',
+            },
+            {
+              href: '/calculator',
+              label: 'Compare post-tax yields',
+              description: 'Run the same amount through an FD, REIT, bond, P2P or auction purchase.',
+            },
+            {
+              href: '/reits',
+              label: 'REIT and InvIT screener',
+              description: 'Check distribution yield, occupancy, gearing and the NDCF tax split.',
+            },
+            {
+              href: '/p2p/platforms',
+              label: 'P2P watchdog scorecard',
+              description: 'Audit escrow, NPA disclosure and compliance across all 28 RBI platforms.',
+            },
+          ]}
+        />
 
         <div className="mt-6 text-center">
           <Link

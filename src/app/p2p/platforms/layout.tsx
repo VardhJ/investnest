@@ -5,7 +5,7 @@ import { p2pPlatforms } from '@/data/p2p-platforms';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata: Metadata = {
-  title: 'All 28 RBI-Registered P2P Lending Platforms in India – Full Directory',
+  title: '28 RBI-Registered P2P Platforms',
   description: 'Compare all 28 NBFC-P2P lending platforms registered with the Reserve Bank of India. Compare advertised returns, minimum investments, loan tenures, fees, and credit risk levels.',
   alternates: { canonical: `${siteUrl}/p2p/platforms` },
   openGraph: {

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { investmentProducts } from '@/data/products';
 import JsonLd from '@/components/JsonLd';
+import NextSteps from '@/components/NextSteps';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -10,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!product) return {};
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
   return {
-    title: `${product.name} in India – Returns, Risk & Tax Guide`,
+    title: `${product.name.length > 42 ? product.name.slice(0, 42).trim() : product.name}: Returns & Tax`,
     description: `${product.description?.slice(0, 140) || `Learn about ${product.name}`}. Expected returns: ${product.expectedReturns}. Min investment: ₹${product.minInvestment?.toLocaleString('en-IN')}.`,
     alternates: { canonical: `${siteUrl}/products/${product.id}` },
     openGraph: {
@@ -242,6 +243,33 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             </div>
           </div>
         </div>
+
+        <NextSteps
+          title="Compare this against the alternatives"
+          subtitle="Every asset class looks attractive in isolation. Put the same amount through the calculator and the live screeners before you commit."
+          links={[
+            {
+              href: '/calculator',
+              label: 'Post-tax yield comparator',
+              description: 'Model this product against an FD, REIT, bond, P2P loan or auction property.',
+            },
+            {
+              href: '/properties',
+              label: 'Live bank auction inventory',
+              description: 'Discounted SARFAESI real estate with a deal score and EMD dates.',
+            },
+            {
+              href: '/reits',
+              label: 'REIT and InvIT screener',
+              description: 'Listed yield vehicles with distribution yield, occupancy and gearing.',
+            },
+            {
+              href: '/products',
+              label: 'Compare all 16 asset classes',
+              description: 'Returns, risk, minimum ticket and tax treatment side by side.',
+            },
+          ]}
+        />
       </div>
     </div>
   );

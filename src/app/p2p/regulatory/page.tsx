@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
+import NextSteps from '@/components/NextSteps';
 
 // Regulatory updates data - sourced from RBI publications
 // NOTE: This is compiled from publicly available RBI information.
@@ -256,6 +257,33 @@ export default function P2PRegulatoryPage() {
         <div className="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-800">
           <strong>Disclaimer:</strong> Regulatory updates are compiled from publicly available RBI publications. While we strive for accuracy, always verify on the RBI's official website. InvestNest is not a financial advisor or regulatory compliance service.
         </div>
+
+        <NextSteps
+          title="Apply the rules to a real platform"
+          subtitle="The regulatory text only matters when you are comparing actual platforms and actual yields."
+          links={[
+            {
+              href: '/p2p/platforms',
+              label: 'All 28 RBI-registered platforms',
+              description: 'Watchdog scores, escrow trustees and NPA disclosure quality.',
+            },
+            {
+              href: '/learn/p2p-lending-guide',
+              label: 'P2P lending guide',
+              description: 'How lender exposure, defaults and recovery actually work.',
+            },
+            {
+              href: '/calculator',
+              label: 'Risk-adjusted yield comparison',
+              description: 'Compare P2P returns after defaults and tax against other assets.',
+            },
+            {
+              href: '/reits',
+              label: 'Listed yield alternatives',
+              description: 'REITs and InvITs with regulated disclosure and exchange liquidity.',
+            },
+          ]}
+        />
       </div>
     </div>
   );

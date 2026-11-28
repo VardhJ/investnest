@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata: Metadata = {
-  title: 'RBI P2P Lending Regulations & Guidelines – NBFC Rules in India',
+  title: 'RBI P2P Lending Rules in India',
   description: 'Understand the Reserve Bank of India (RBI) regulatory framework for NBFC-P2P lending: lender limits (₹50 Lakh cap), escrow accounts, T+1 settlement, and fair practice code.',
   alternates: { canonical: `${siteUrl}/p2p/regulatory` },
   openGraph: {

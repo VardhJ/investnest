@@ -18,16 +18,29 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { data } = await supabase.from('properties').select('*').eq('id', id).single();
   if (!data) return { title: 'Property Not Found | InvestNest' };
 
-  const discountText = data.discount ? `, ${data.discount}% below market value` : '';
+  const discountText = data.discount ? `, ${data.discount}% below market` : '';
   const areaText = data.area_sqft ? `, ${data.area_sqft} sq.ft` : '';
-  const description = `${data.property_type || 'Property'} bank auction (SARFAESI) in ${data.location || data.city}, ${data.state}${areaText}. Reserve price ${formatPrice(data.reserve_price)}${discountText}. Auctioned by ${data.bank}. View deal score, EMD & due diligence checklist.`;
+  const description = `${data.property_type || 'Property'} bank auction (SARFAESI) in ${data.location || data.city}, ${data.state}${areaText}. Reserve ${formatPrice(data.reserve_price)}${discountText}. Auctioned by ${data.bank}.`;
+
+  const typeLabel = data.property_type
+    ? data.property_type.charAt(0).toUpperCase() + data.property_type.slice(1)
+    : 'Property';
+  const rawCity = (data.city || '').trim();
+  const cityLabel = rawCity.length > 22 ? (data.state || 'India') : (rawCity || data.state || 'India');
+  const displayCity = cityLabel
+    .toLowerCase()
+    .replace(/\b[a-z]/g, (c: string) => c.toUpperCase());
+  const auctionDate = data.auction_date ? new Date(data.auction_date) : null;
+  const isExpired =
+    data.status === 'expired' || (auctionDate !== null && auctionDate.getTime() < Date.now());
 
   return {
-    title: `${data.title} – Bank Auction in ${data.city}, ${data.state}`,
+    title: `${typeLabel} in ${displayCity} at ${formatPrice(data.reserve_price)}`,
     description,
     alternates: { canonical: `${siteUrl}/properties/${id}` },
+    robots: isExpired ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
-      title: `${data.title} | Bank Auction – ${data.city}`,
+      title: `${typeLabel} Bank Auction in ${data.city}`,
       description,
       type: 'website',
       images: data.photos?.[0]

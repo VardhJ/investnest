@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata: Metadata = {
-  title: 'Investment Return Calculator – Compare Yields Across Asset Classes',
+  title: 'Post-Tax Investment Calculator',
   description: 'Free investment calculator for Indian investors. Compare returns across SARFAESI auctions, P2P lending, REITs, FDs, mutual funds, and more. Calculate EMI, yield, and compound growth.',
   alternates: { canonical: `${siteUrl}/calculator` },
   openGraph: {

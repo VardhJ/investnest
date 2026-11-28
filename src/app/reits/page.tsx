@@ -10,6 +10,7 @@ import {
   TrustCategory,
 } from '@/data/reits-invits';
 import JsonLd from '@/components/JsonLd';
+import NextSteps from '@/components/NextSteps';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
@@ -565,6 +566,33 @@ export default function ReitsScreenerPage() {
             Open Post-Tax Calculator →
           </Link>
         </div>
+
+        <NextSteps
+          title="Go deeper on listed yield vehicles"
+          subtitle="A REIT or InvIT is only one way to own income-producing assets. Compare the alternatives before you allocate."
+          links={[
+            {
+              href: '/learn/invest-reits-india',
+              label: 'How to invest in REITs in India',
+              description: 'Units, distributions, taxation and the risks that do not show up in the yield.',
+            },
+            {
+              href: '/products/sm-reits',
+              label: 'SM-REIT structure and minimums',
+              description: 'The SEBI framework, ₹10 lakh ticket size and the platforms currently registered.',
+            },
+            {
+              href: '/calculator',
+              label: 'Post-tax yield comparator',
+              description: 'Model the same capital in a REIT, FD, bond, P2P loan or auction property.',
+            },
+            {
+              href: '/properties',
+              label: 'Bank auction inventory',
+              description: 'Compare a listed trust against direct ownership of a discounted property.',
+            },
+          ]}
+        />
       </div>
     </div>
   );

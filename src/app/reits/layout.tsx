@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
 export const metadata: Metadata = {
-  title: 'REIT, SM-REIT & InvIT Screener India - Post-Tax Yield, NDCF Split & Occupancy',
+  title: 'REIT Screener: Post-Tax Yield',
   description:
     'Compare all listed Indian REITs (Embassy, Mindspace, Brookfield, Nexus), SEBI-registered SM-REITs (PropShare, Strata), and InvITs (IndiGrid, PowerGrid, IRB) with live NSE prices, post-tax NDCF distribution splits, occupancy, WALE, and verified SEBI/NSE filing proofs.',
   alternates: {

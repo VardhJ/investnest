@@ -1,8 +1,7 @@
 import { MetadataRoute } from 'next';
 import { investmentProducts } from '@/data/products';
 import { supabase } from '@/lib/supabase';
-import { PROGRAMMATIC_CITIES } from '@/app/properties/city/[city]/page';
-import { PROGRAMMATIC_BANKS } from '@/app/properties/bank/[bank]/page';
+import { PROGRAMMATIC_CITIES, PROGRAMMATIC_BANKS } from '@/data/hubs';
 
 const articleSlugs: Array<{ slug: string; updatedAt: string }> = [
   { slug: 'deal-score-logic', updatedAt: '2026-11-01' },
