@@ -58,8 +58,10 @@ export default async function BankPropertiesPage({
       .from('properties')
       .select('*')
       .eq('status', 'active')
+      .gte('auction_date', new Date().toISOString())
+      .gt('reserve_price', 0)
       .ilike('bank', `%${info.dbMatch}%`)
-      .order('created_at', { ascending: false })
+      .order('auction_date', { ascending: true })
       .limit(20);
 
     if (data && data.length > 0) {

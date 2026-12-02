@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
+import { findCityHub, cityHref } from '@/data/hubs';
 
 interface AnalyticsData {
   totalProperties: number;
@@ -160,7 +161,7 @@ export default function AnalyticsPage() {
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-slate-900">Best Deals - Lowest Reserve Prices</h2>
-            <Link href="/properties?sortBy=price" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+            <Link href="/properties" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800">
               View all →
             </Link>
           </div>
@@ -229,10 +230,11 @@ export default function AnalyticsPage() {
                              intensity > 0.4 ? 'bg-emerald-400 text-white' :
                              intensity > 0.2 ? 'bg-emerald-200 text-emerald-900' :
                              'bg-slate-100 text-slate-700';
+              const hub = findCityHub(city.city);
               return (
                 <Link
                   key={city.city}
-                  href={`/properties?city=${encodeURIComponent(city.city)}`}
+                  href={hub ? cityHref(hub.slug) : `/properties?city=${encodeURIComponent(city.city)}`}
                   className={`rounded-xl p-3 text-center ${bgClass} transition-all hover:scale-105 cursor-pointer block`}
                 >
                   <div className="text-lg font-bold">{city.count}</div>

@@ -19,7 +19,9 @@ export async function GET(request: NextRequest) {
     let query = supabase
       .from('properties')
       .select('*', { count: 'exact' })
-      .eq('status', 'active');
+      .eq('status', 'active')
+      .gte('auction_date', new Date().toISOString())
+      .gt('reserve_price', 0);
 
     if (newOnly) {
       const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();

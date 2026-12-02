@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { getPropertyById } from '@/lib/getProperty';
 import { calculateDealScore } from '@/lib/dealScoring';
 import QuickAlertBox from '@/components/QuickAlertBox';
 import NextSteps from '@/components/NextSteps';
 import { findCityHub, findBankHub, cityHref, bankHref } from '@/data/hubs';
 import PropertyAnalyticsTracker from './PropertyAnalyticsTracker';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
+// Cache detail pages briefly so crawlers do not hammer Supabase on every hit.
+export const revalidate = 300;
 
 function formatPrice(price: number | null | undefined): string {
   if (!price) return 'N/A';
@@ -16,14 +17,22 @@ function formatPrice(price: number | null | undefined): string {
   return `₹${price.toLocaleString('en-IN')}`;
 }
 
+function hasAuctionClosed(status: string | null | undefined, auctionDate: string | null | undefined): boolean {
+  if (status === 'expired') return true;
+  if (!auctionDate) return false;
+  return new Date(auctionDate).getTime() < Date.now();
+}
+
 export default async function PropertyDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
-  const { data: property } = await supabase
-    .from('properties')
-    .select('*')
-    .eq('id', id)
-    .single();
+  const { data: property, error } = await getPropertyById(id);
+
+  if (error) {
+    // Supabase outage or network error: surface a 5xx instead of a 404 so
+    // Google keeps the URL and retries instead of dropping it from the index.
+    throw new Error(`Failed to load property ${id}: ${error.message}`);
+  }
 
   if (!property) notFound();
 
@@ -55,10 +64,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
 
   const cityHub = findCityHub(property.city);
   const bankHub = findBankHub(property.bank);
-  const auctionDateObj = property.auction_date ? new Date(property.auction_date) : null;
-  const isExpired =
-    property.status === 'expired' ||
-    (auctionDateObj !== null && auctionDateObj.getTime() < Date.now());
+  const isExpired = hasAuctionClosed(property.status, property.auction_date);
 
   return (
     <div className="min-h-screen bg-slate-50 py-8 lg:py-12">

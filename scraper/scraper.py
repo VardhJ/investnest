@@ -12,7 +12,7 @@ import re
 import json
 import time
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
@@ -437,17 +437,31 @@ class IBAPIParser:
     def _parse_date(self, text):
         if not text:
             return None
+        # Scraped cells occasionally contain markup and non-breaking spaces.
+        cleaned = re.sub(r'<[^>]+>', ' ', str(text))
+        cleaned = cleaned.replace('\xa0', ' ').strip()
+        cleaned = re.sub(r'\s+', ' ', cleaned)
+        if not cleaned or cleaned.upper() in ('NA', 'N/A', '-', 'NULL'):
+            return None
         formats = [
             '%d-%m-%Y', '%d/%m/%Y', '%Y-%m-%d', '%d %b %Y', '%d %B %Y',
             '%d-%b-%Y', '%d/%m/%Y %H:%M:%S', '%d-%m-%Y %H:%M:%S',
-            '%d/%m/%Y %H:%M', '%d-%m-%Y %H:%M', '%d-%b-%Y %H:%M:%S'
+            '%d/%m/%Y %H:%M', '%d-%m-%Y %H:%M', '%d-%b-%Y %H:%M:%S',
+            '%d-%m-%Y %I:%M:%S %p', '%d/%m/%Y %I:%M:%S %p',
+            '%d-%m-%Y %I:%M %p', '%d/%m/%Y %I:%M %p',
+            '%d %b %Y %I:%M %p', '%d %B %Y %I:%M %p',
+            '%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M',
         ]
         for fmt in formats:
             try:
-                return datetime.strptime(text.strip(), fmt).isoformat()
+                return datetime.strptime(cleaned, fmt).isoformat()
             except ValueError:
                 continue
-        return None
+        # Handle ISO timestamps with timezone offsets from the enrichment API.
+        try:
+            return datetime.fromisoformat(cleaned.replace('Z', '+00:00')).isoformat()
+        except ValueError:
+            return None
 
 
 def get_existing_properties():
@@ -546,7 +560,9 @@ def expire_past_auctions():
     """Mark active listings whose auction date has already passed as expired.
 
     Expired notices stay accessible for reference but are excluded from the
-    sitemap and marked noindex by the detail page.
+    sitemap and marked noindex by the detail page. IBAPI rows whose auction
+    date could not be parsed are also retired once they stop appearing in
+    scrapes, otherwise they stay "active" forever and bloat the index.
     """
     try:
         headers = {
@@ -567,9 +583,30 @@ def expire_past_auctions():
         )
         if resp.status_code in (200, 204):
             logger.info("Expired auctions with a past date")
-            return True
-        logger.warning(f"Failed to expire past auctions: {resp.status_code} {resp.text[:200]}")
-        return False
+        else:
+            logger.warning(f"Failed to expire past auctions: {resp.status_code} {resp.text[:200]}")
+            return False
+
+        # Backstop for undated notices: if IBAPI has not returned a listing in
+        # two weeks it is no longer a live sale, even without a parsed date.
+        stale_cutoff = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
+        stale_resp = requests.patch(
+            f'{SUPABASE_URL}/rest/v1/properties',
+            headers=headers,
+            params={
+                'status': 'eq.active',
+                'auction_date': 'is.null',
+                'last_seen_at': f'lt.{stale_cutoff}',
+                'source_url': 'like.*ibapi*',
+            },
+            json={'status': 'expired', 'updated_at': datetime.now().isoformat()},
+            timeout=60
+        )
+        if stale_resp.status_code in (200, 204):
+            logger.info("Expired undated IBAPI notices not seen in the last 14 days")
+        else:
+            logger.warning(f"Failed to expire stale IBAPI notices: {stale_resp.status_code} {stale_resp.text[:200]}")
+        return True
     except Exception as e:
         logger.error(f"Failed to expire past auctions: {e}")
         return False

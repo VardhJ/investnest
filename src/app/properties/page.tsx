@@ -13,7 +13,9 @@ export default async function PropertiesPage() {
       .from('properties')
       .select('*')
       .eq('status', 'active')
-      .order('created_at', { ascending: false })
+      .gte('auction_date', new Date().toISOString())
+      .gt('reserve_price', 0)
+      .order('auction_date', { ascending: true })
       .limit(20);
 
     if (data && data.length > 0) {

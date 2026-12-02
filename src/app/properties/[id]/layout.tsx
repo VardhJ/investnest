@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { getPropertyById } from '@/lib/getProperty';
 import JsonLd from '@/components/JsonLd';
+import { isPropertyIndexable } from '@/lib/propertySeo';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
 
@@ -15,8 +14,20 @@ function formatPrice(price: number | null | undefined): string {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const { data } = await supabase.from('properties').select('*').eq('id', id).single();
-  if (!data) return { title: 'Property Not Found | InvestNest' };
+  const { data, error } = await getPropertyById(id);
+
+  // A transient database failure must not be reported to Google as a 404.
+  // Let the error boundary render (5xx) so the URL can be recrawled later.
+  if (error) {
+    throw new Error(`Failed to load property ${id}: ${error.message}`);
+  }
+
+  if (!data) {
+    return {
+      title: 'Property Not Found',
+      robots: { index: false, follow: true },
+    };
+  }
 
   const discountText = data.discount ? `, ${data.discount}% below market` : '';
   const areaText = data.area_sqft ? `, ${data.area_sqft} sq.ft` : '';
@@ -30,15 +41,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const displayCity = cityLabel
     .toLowerCase()
     .replace(/\b[a-z]/g, (c: string) => c.toUpperCase());
-  const auctionDate = data.auction_date ? new Date(data.auction_date) : null;
-  const isExpired =
-    data.status === 'expired' || (auctionDate !== null && auctionDate.getTime() < Date.now());
+  const indexable = isPropertyIndexable(data);
 
   return {
-    title: `${typeLabel} in ${displayCity} at ${formatPrice(data.reserve_price)}`,
+    title: `${typeLabel} Bank Auction in ${displayCity} by ${data.bank} - ${formatPrice(data.reserve_price)}`,
     description,
     alternates: { canonical: `${siteUrl}/properties/${id}` },
-    robots: isExpired ? { index: false, follow: true } : { index: true, follow: true },
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title: `${typeLabel} Bank Auction in ${data.city}`,
       description,
@@ -64,7 +73,11 @@ export default async function PropertyDetailLayout({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { data } = await supabase.from('properties').select('*').eq('id', id).single();
+  const { data, error } = await getPropertyById(id);
+
+  if (error) {
+    throw new Error(`Failed to load property ${id}: ${error.message}`);
+  }
 
   const jsonLdProperty = data
     ? {
