@@ -47,6 +47,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/sm-reit-index" className="hover:text-white transition-colors">
+                  SM-REIT Distribution Tracker
+                </Link>
+              </li>
+              <li>
                 <Link href="/p2p/platforms" className="hover:text-white transition-colors">
                   NBFC-P2P Watchdog Hub
                 </Link>

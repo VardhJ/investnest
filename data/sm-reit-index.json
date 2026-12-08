@@ -1,0 +1,429 @@
+{
+  "asOf": "2026-12-09",
+  "methodologyVersion": "1.0",
+  "scopeNote": "Every figure below was read from a primary filing or report, or is arithmetic on primary figures. Figures taken from a news summary of a filing are marked 'secondary'; figures we computed are marked 'derived'. Nothing is estimated or interpolated.",
+  "universe": {
+    "registeredSmReits": 7,
+    "listedSchemes": 3,
+    "listedManagers": 1,
+    "note": "Seven SM REITs were registered with SEBI as of 9 Dec 2026. Only Property Share Investment Trust had listed schemes on BSE (three), so the entire listed universe is one manager's three schemes. Registration numbers skip 0004.",
+    "source": "sebi-smreit-register"
+  },
+  "sources": [
+    {
+      "id": "sebi-smreit-register",
+      "label": "SEBI — Registered SM REITs",
+      "publisher": "Securities and Exchange Board of India",
+      "url": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=48",
+      "publishedOn": "2026-12-09",
+      "kind": "regulator register",
+      "confidence": "primary"
+    },
+    {
+      "id": "platina-sod",
+      "label": "PropShare Platina — Scheme Offer Document",
+      "publisher": "SEBI filing (PSIT)",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2024/1732507990556.pdf",
+      "publishedOn": "2024-11-22",
+      "kind": "offer document",
+      "confidence": "primary"
+    },
+    {
+      "id": "platina-ar-fy26",
+      "label": "PropShare Platina — Annual Report FY2025-26",
+      "publisher": "Property Share Investment Trust",
+      "url": "https://cdn.financialreports.eu/financialreports/media/filings/73991/2026/RNS/73991_rns_2026-06-09_1eb17ce4-c962-4330-a3cc-9affb7ca7c44.pdf",
+      "publishedOn": "2026-06-09",
+      "kind": "annual report",
+      "confidence": "primary"
+    },
+    {
+      "id": "platina-h1-fy26",
+      "label": "PropShare Platina — Half-Yearly Report FY2025-26",
+      "publisher": "Property Share Investment Trust (BSE filing)",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/9501fc65-6028-42cf-ba97-4567ddb2d1e8.pdf",
+      "publishedOn": "2025-11-14",
+      "kind": "half-yearly report",
+      "confidence": "primary"
+    },
+    {
+      "id": "titania-kis",
+      "label": "PropShare Titania — Key Information of the Scheme",
+      "publisher": "SEBI filing (PSIT)",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2025/1752664090088.pdf",
+      "publishedOn": "2025-07-11",
+      "kind": "offer document",
+      "confidence": "primary"
+    },
+    {
+      "id": "titania-ar-fy26",
+      "label": "PropShare Titania — Annual Report FY2025-26",
+      "publisher": "Property Share Investment Trust",
+      "url": "https://files.tijorifinance.com/insight/india/59235/Annual%20Report/AR-26.pdf",
+      "publishedOn": "2026-06-09",
+      "kind": "annual report",
+      "confidence": "primary"
+    },
+    {
+      "id": "titania-h1-fy27",
+      "label": "PropShare Titania — Half-Yearly Report (period ended 30 Sep 2026)",
+      "publisher": "Property Share Investment Trust (BSE filing)",
+      "url": "https://multibagg.blob.core.windows.net/company-details/corporate-announcements-v1/MBEQU3617/26906b9b.pdf",
+      "publishedOn": "2026-11-12",
+      "kind": "half-yearly report",
+      "confidence": "primary"
+    },
+    {
+      "id": "titania-q1-fy27",
+      "label": "PropShare Titania — Board meeting outcome and distribution, Q1 FY27",
+      "publisher": "Property Share Investment Trust (BSE filing)",
+      "url": "https://www.stockscans.in/document/p71lql5otk2l6vrc2pfxjvy7.pdf",
+      "publishedOn": "2026-07-13",
+      "kind": "exchange filing",
+      "confidence": "primary"
+    },
+    {
+      "id": "celestia-listing",
+      "label": "BSE Notice 20260423-22 — Listing of PropShare Celestia units",
+      "publisher": "BSE Ltd",
+      "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20260423-22/20260423-22.pdf",
+      "publishedOn": "2026-04-23",
+      "kind": "exchange notice",
+      "confidence": "primary"
+    },
+    {
+      "id": "celestia-q2-fy27",
+      "label": "PropShare Celestia — Q2 FY27 results and distribution (news summary of BSE filing)",
+      "publisher": "ScanX / Raise Financial Services",
+      "url": "https://scanx.trade/stock-market-news/real-estate/propshare-celestia-reports-94-98-public-holding-q2fy27/53366784",
+      "publishedOn": "2026-10-12",
+      "kind": "news summary of filing",
+      "confidence": "secondary"
+    },
+    {
+      "id": "bs-celestia-ipo",
+      "label": "PropShare Celestia IPO — offer document coverage incl. projections",
+      "publisher": "Business Standard",
+      "url": "https://www.business-standard.com/industry/news/sm-reit-scheme-propshare-celestias-rs-244-cr-ipo-to-open-april-10-126033000621_1.html",
+      "publishedOn": "2026-03-30",
+      "kind": "news summary of offer document",
+      "confidence": "secondary"
+    }
+  ],
+  "schemes": [
+    {
+      "id": "propshare-platina",
+      "name": "PropShare Platina",
+      "trust": "Property Share Investment Trust",
+      "sebiRegNo": "IN/SM-REIT/24-25/0001",
+      "exchange": "BSE",
+      "scripSymbol": "PSPLATINA",
+      "scripCode": null,
+      "isin": null,
+      "asset": "Prestige Tech Platina, Outer Ring Road, Bengaluru",
+      "assetType": "Grade-A office",
+      "leasableAreaSqft": 246935,
+      "occupancyPct": 100,
+      "listedOn": "2024-12-10",
+      "issuePrice": 1050000,
+      "issuePriceBasis": "Offer price band ₹10,00,000–₹10,50,000; ₹352.91 cr across 3,361 units implies ₹10,50,000.",
+      "unitsOutstanding": 3361,
+      "latestNavPerUnit": 1144216.01,
+      "latestNavAsOf": "2026-03-31",
+      "latestNavSource": "platina-ar-fy26",
+      "lastTradedPrice": 1041000,
+      "lastTradedAsOf": "2026-03-31",
+      "priceSource": "platina-ar-fy26",
+      "marketCapMn": 3498.8,
+      "projections": [
+        {
+          "fy": "FY26",
+          "yieldPct": 9.0,
+          "source": "platina-sod"
+        },
+        {
+          "fy": "FY27",
+          "yieldPct": 8.7,
+          "source": "platina-sod"
+        },
+        {
+          "fy": "FY28",
+          "yieldPct": 8.6,
+          "source": "platina-sod"
+        }
+      ],
+      "realised": [
+        {
+          "period": "FY25 (part-year, listed 10 Dec 2024)",
+          "dpu": 28997.26,
+          "ndcfMn": 97.46,
+          "yieldOnIssuePct": 9.0,
+          "source": "platina-ar-fy26",
+          "confidence": "primary",
+          "note": "Part-year distribution; the 9.00% is the manager's annualised figure on issue price.",
+          "comparable": false
+        },
+        {
+          "period": "Q1 FY26",
+          "periodEnd": "2025-06-30",
+          "dpu": 22816.45,
+          "ndcfMn": 76.69,
+          "yieldOnIssuePct": 8.72,
+          "source": "platina-ar-fy26",
+          "confidence": "primary"
+        },
+        {
+          "period": "Q2 FY26",
+          "periodEnd": "2025-09-30",
+          "dpu": 22017.61,
+          "ndcfMn": 74.0,
+          "yieldOnIssuePct": 8.32,
+          "source": "platina-ar-fy26",
+          "confidence": "primary"
+        },
+        {
+          "period": "Q3 FY26",
+          "periodEnd": "2025-12-31",
+          "dpu": 23814.96,
+          "ndcfMn": 80.04,
+          "yieldOnIssuePct": 9.0,
+          "source": "platina-ar-fy26",
+          "confidence": "primary"
+        },
+        {
+          "period": "Q4 FY26",
+          "periodEnd": "2026-03-31",
+          "dpu": 23288.99,
+          "ndcfMn": 78.27,
+          "yieldOnIssuePct": 9.0,
+          "source": "platina-ar-fy26",
+          "confidence": "primary"
+        },
+        {
+          "period": "FY26",
+          "periodEnd": "2026-03-31",
+          "dpu": 91938.01,
+          "ndcfMn": 309.0,
+          "yieldOnIssuePct": 8.76,
+          "source": "platina-ar-fy26",
+          "confidence": "primary"
+        }
+      ],
+      "componentSplit": null,
+      "componentSplitNote": "Platina's annual report publishes DPU and NDCF but not the interest-versus-debt-repayment split per unit, so no split is shown rather than an estimate."
+    },
+    {
+      "id": "propshare-titania",
+      "name": "PropShare Titania",
+      "trust": "Property Share Investment Trust",
+      "sebiRegNo": "IN/SM-REIT/24-25/0001",
+      "exchange": "BSE",
+      "scripSymbol": "PSTITANIA",
+      "scripCode": "544462",
+      "isin": "INE19RO25021",
+      "isinConfidence": "secondary",
+      "asset": "G Corp Tech Park, Thane, Mumbai Metropolitan Region",
+      "assetType": "Grade-A office",
+      "occupancyPct": 100,
+      "listedOn": "2025-08-01",
+      "issuePrice": 1060000,
+      "issuePriceBasis": "Derived: Q4 FY26 DPU ₹23,523.29 over 90 days annualises to ₹95,400, which is exactly 9.00% of ₹10,60,000, the yield the manager reports.",
+      "unitsOutstanding": 4462,
+      "latestNavPerUnit": 1077010.31,
+      "latestNavAsOf": "2026-09-30",
+      "latestNavSource": "titania-h1-fy27",
+      "lastTradedPrice": 1100000,
+      "lastTradedAsOf": "2026-09-30",
+      "priceSource": "titania-h1-fy27",
+      "marketCapMn": 4908.2,
+      "projections": [
+        {
+          "fy": "FY26",
+          "yieldPct": 9.0,
+          "source": "titania-kis"
+        },
+        {
+          "fy": "FY27",
+          "yieldPct": 9.0,
+          "source": "titania-kis"
+        },
+        {
+          "fy": "FY28",
+          "yieldPct": 9.0,
+          "source": "titania-kis"
+        },
+        {
+          "fy": "FY29",
+          "yieldPct": 8.7,
+          "source": "titania-kis"
+        }
+      ],
+      "realised": [
+        {
+          "period": "Q2 FY26 (part-quarter from 1 Aug 2025)",
+          "periodEnd": "2025-09-30",
+          "dpu": 15159.45,
+          "ndcfMn": 67.64,
+          "yieldOnIssuePct": 9.0,
+          "source": "titania-ar-fy26",
+          "confidence": "primary",
+          "note": "Stub period from listing; the 9.00% is annualised by the manager, not a part-period return."
+        },
+        {
+          "period": "Q3 FY26",
+          "periodEnd": "2025-12-31",
+          "dpu": 24046.03,
+          "ndcfMn": 107.29,
+          "yieldOnIssuePct": 9.0,
+          "source": "titania-ar-fy26",
+          "confidence": "primary"
+        },
+        {
+          "period": "Q4 FY26",
+          "periodEnd": "2026-03-31",
+          "dpu": 23523.29,
+          "ndcfMn": 104.96,
+          "yieldOnIssuePct": 9.0,
+          "source": "titania-ar-fy26",
+          "confidence": "primary"
+        },
+        {
+          "period": "FY26",
+          "periodEnd": "2026-03-31",
+          "dpu": 62728.77,
+          "ndcfMn": 279.88,
+          "yieldOnIssuePct": 9.0,
+          "source": "titania-ar-fy26",
+          "confidence": "primary",
+          "note": "Part-year: listed 1 Aug 2025. DPU covers eight months; the 9.00% is the manager's annualised figure.",
+          "comparable": false
+        },
+        {
+          "period": "Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "dpu": 23784.66,
+          "ndcfMn": 106.13,
+          "interestPerUnit": 11868.87,
+          "debtRepaymentPerUnit": 11915.79,
+          "source": "titania-q1-fy27",
+          "confidence": "primary"
+        },
+        {
+          "period": "Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "dpu": 24046.03,
+          "ndcfMn": 107.29,
+          "interestPerUnit": 11696.78,
+          "debtRepaymentPerUnit": 12349.25,
+          "source": "titania-h1-fy27",
+          "confidence": "primary"
+        }
+      ],
+      "componentSplit": "published"
+    },
+    {
+      "id": "propshare-celestia",
+      "name": "PropShare Celestia",
+      "trust": "Property Share Investment Trust",
+      "sebiRegNo": "IN/SM-REIT/24-25/0001",
+      "exchange": "BSE",
+      "scripSymbol": "PSCELESTIA",
+      "scripCode": "544752",
+      "isin": "INE19RO25039",
+      "asset": "Stratum @ Venus, Nehru Nagar, Ahmedabad",
+      "assetType": "Grade-A office",
+      "occupancyPct": null,
+      "listedOn": "2026-04-24",
+      "issuePrice": 1050000,
+      "issuePriceBasis": "BSE listing notice states issue price ₹10,50,000 per unit.",
+      "unitsOutstanding": 2330,
+      "latestNavPerUnit": 1126081.55,
+      "latestNavAsOf": "2026-09-30",
+      "latestNavSource": "celestia-q2-fy27",
+      "lastTradedPrice": null,
+      "lastTradedAsOf": null,
+      "priceSource": null,
+      "marketCapMn": null,
+      "projections": [
+        {
+          "fy": "FY27",
+          "yieldPct": 8.4,
+          "source": "bs-celestia-ipo"
+        },
+        {
+          "fy": "FY28",
+          "yieldPct": 8.7,
+          "source": "bs-celestia-ipo"
+        },
+        {
+          "fy": "FY29",
+          "yieldPct": 8.9,
+          "source": "bs-celestia-ipo"
+        }
+      ],
+      "realised": [
+        {
+          "period": "Q1 FY27",
+          "periodEnd": "2026-06-30",
+          "dpu": 16440.35,
+          "ndcfMn": 38.31,
+          "source": "celestia-q2-fy27",
+          "confidence": "secondary",
+          "note": "Stated in the Q2 FY27 disclosure's comparison column; per-unit split not reported there."
+        },
+        {
+          "period": "Q2 FY27",
+          "periodEnd": "2026-09-30",
+          "dpu": 22242.88,
+          "ndcfMn": 51.83,
+          "interestPerUnit": 6102.49,
+          "debtRepaymentPerUnit": 16140.39,
+          "source": "celestia-q2-fy27",
+          "confidence": "secondary"
+        }
+      ],
+      "componentSplit": "partial"
+    }
+  ],
+  "observations": [
+    {
+      "id": "projection-gap",
+      "headline": "The one scheme with a full year behind it missed its projection by 24 basis points.",
+      "detail": "Platina projected a 9.0% FY26 distribution yield in its offer document and realised 8.76% on issue price — ₹91,938.01 per unit against the ₹94,500 that 9.0% implies. The shortfall sat in the first half, when quarterly annualised yields ran at 8.72% and 8.32%.",
+      "sources": [
+        "platina-sod",
+        "platina-ar-fy26"
+      ],
+      "confidence": "primary"
+    },
+    {
+      "id": "income-share",
+      "headline": "Between 27% and 49% of a recent payout was interest income, not income from the asset.",
+      "detail": "Titania's Q2 FY27 payout of ₹24,046.03 per unit comprised ₹11,696.78 interest and ₹12,349.25 debt repayment (49% / 51%). Celestia's was 27% interest and 73% debt repayment. The headline yield is cash received; the income component is smaller, and the remainder reduces scheme-level debt or returns capital.",
+      "sources": [
+        "titania-h1-fy27",
+        "celestia-q2-fy27"
+      ],
+      "confidence": "primary"
+    },
+    {
+      "id": "universe-depth",
+      "headline": "Three listed schemes, one manager.",
+      "detail": "Seven SM REITs are registered with SEBI, but only the three Property Share schemes are listed. Any comparison across managers is impossible today; the index measures one manager against itself.",
+      "sources": [
+        "sebi-smreit-register"
+      ],
+      "confidence": "primary"
+    },
+    {
+      "id": "liquidity",
+      "headline": "Trading is extremely thin.",
+      "detail": "Titania moved 56 units worth ₹60.97 mn in H1 FY27, an average daily value of ₹2.26 mn across 523 unitholders. Platina moved 383 units worth ₹385.34 mn in FY26. Price is therefore a weak signal and exit is not assured.",
+      "sources": [
+        "titania-h1-fy27",
+        "platina-ar-fy26"
+      ],
+      "confidence": "primary"
+    }
+  ]
+}

@@ -62,6 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: baseUrl, lastModified: new Date(siteLastModified), changeFrequency: 'daily', priority: 1 },
     { url: `${baseUrl}/properties`, lastModified: new Date(siteLastModified), changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/reits`, lastModified: new Date(siteLastModified), changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/sm-reit-index`, lastModified: new Date('2026-12-09'), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/products`, lastModified: new Date(siteLastModified), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/p2p`, lastModified: new Date(siteLastModified), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/p2p/platforms`, lastModified: new Date(siteLastModified), changeFrequency: 'weekly', priority: 0.85 },
