@@ -358,7 +358,7 @@ export default function ReitsScreenerPage() {
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <div>
               <strong>Legend:</strong> <span className="text-amber-700 font-semibold">Int</span> = Interest (Taxed at marginal slab) •{' '}
-              <span className="text-emerald-700 font-semibold">Div*</span> = Exempt Dividend (where SPV has not opted for Section 115BAA 22% tax regime) •{' '}
+              <span className="text-emerald-700 font-semibold">Div*</span> = Exempt Dividend (regardless of SPV tax regime, from 1 Apr 2026) •{' '}
               <span className="text-blue-700 font-semibold">RoC</span> = Return of Capital / Debt Amortization (reduces cost of acquisition, tax-deferred until unit sale).
             </div>
             <div>Last verified against exchange filings: Nov 2026</div>

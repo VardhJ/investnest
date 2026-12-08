@@ -145,7 +145,7 @@ const articles: ArticleMeta[] = [
     title: 'Gold (SGB & ETFs) vs Real Estate - Long-Term Wealth Comparison',
     slug: 'gold-vs-real-estate',
     description:
-      'Historical INR CAGR, secondary market SGB tax-free maturity rules, and liquidity comparison against physical property.',
+      'Historical INR CAGR, the 2026 SGB maturity-exemption changes, and liquidity comparison against physical property.',
     category: 'Tax & Strategy',
     hub: 'tax-strategy',
     readTime: '7 min',

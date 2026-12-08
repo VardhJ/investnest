@@ -77,7 +77,7 @@ const BENCHMARK_ASSETS: BenchmarkAsset[] = [
     tag: 'Gold + 2.5%',
     grossRatePct: 10.5,
     taxTreatment: 'gold-sgb-maturity',
-    taxExplanation: '8% gold appreciation is 100% capital-gains tax-free at RBI maturity; only 2.5% coupon is taxed at slab.',
+    taxExplanation: 'Assumes an original-issue subscriber holding to maturity: ~8% gold appreciation is capital-gains exempt, while the 2.5% coupon is taxed at slab. Secondary buyers pay 12.5% LTCG.',
     linkHref: '/products/sovereign-gold-bonds',
   },
   {
@@ -133,7 +133,8 @@ function computePostTaxMaturity(
     const netRate = r * (0.35 + 0.65 * (1 - slabRate));
     postTaxMaturity = principal * Math.pow(1 + netRate, years);
   } else if (treatment === 'gold-sgb-maturity') {
-    // 2.5% coupon taxed at slab, rest (~8% gold appreciation) tax-free at maturity
+    // Assumes original-issue subscriber held to maturity: 2.5% coupon taxed at slab,
+    // rest (~8% gold appreciation) exempt. Secondary buyers would pay 12.5% LTCG instead.
     const couponPortion = Math.min(r, 0.025);
     const goldAppreciation = Math.max(0, r - couponPortion);
     const netRate = goldAppreciation + couponPortion * (1 - slabRate);

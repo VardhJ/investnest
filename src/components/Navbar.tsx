@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
+import { SARFAESI_PROPERTY_COUNT_LABEL } from '@/data/siteStats';
 
 export default function Navbar() {
   const { user, loading, isAdmin, signOut } = useAuth();
@@ -24,7 +25,7 @@ export default function Navbar() {
   ];
 
   const alternativeInvestments: { href: string; label: string; description: string; highlight?: boolean }[] = [
-    { href: '/properties', label: 'Bank-Seized Property Auctions', description: '4,200+ SARFAESI properties at 15-30% discount', highlight: true },
+    { href: '/properties', label: 'Bank-Seized Property Auctions', description: `${SARFAESI_PROPERTY_COUNT_LABEL} SARFAESI properties at 15-30% discount`, highlight: true },
     { href: '/analytics', label: 'Bank & City Auction Analytics', description: 'Live supply, reserve price & lender breakdown' },
     { href: '/reits', label: 'REIT, SM-REIT & InvIT Screener', description: 'Live NSE yields, NDCF tax split & SEBI SM-REITs', highlight: true },
     { href: '/p2p/platforms', label: 'NBFC-P2P Watchdog Scorecard', description: 'Escrow trustee, T+1 & NPA audit for 28 platforms', highlight: true },

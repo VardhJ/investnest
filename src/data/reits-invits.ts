@@ -35,7 +35,7 @@ export interface TrustAsset {
   // Very important for Indian investors under Section 115UA
   taxSplit: {
     interestPct: number; // Taxed at investor's marginal income slab rate
-    dividendPct: number; // Exempt if SPV is on old tax regime (or slab if new regime)
+    dividendPct: number; // Exempt in unit-holder hands regardless of SPV regime (TOLA 2026, from 1 Apr 2026)
     dividendTaxFree: boolean;
     returnOfCapitalPct: number; // Debt repayment / amortization (reduces cost base, tax-deferred)
   };
@@ -168,7 +168,7 @@ export const reitsAndInvits: TrustAsset[] = [
     },
     topTenants: ['TCS', 'Cognizant', 'Capgemini', 'RBS', ' Sapient'],
     geography: ['Gurugram (36%)', 'Mumbai (32%)', 'Kolkata (17%)', 'Noida (15%)'],
-    summary: 'Highest pre-tax distribution yield (8.43%) among the four listed REITs following its North Commercial and Downtown Powai portfolio expansions.',
+    summary: 'Highest pre-tax distribution yield (8.43%) among the listed REITs following its North Commercial and Downtown Powai portfolio expansions.',
     proofSourceLabel: 'NSE BIRET Quarterly NDCF & Portfolio Filing',
     proofUrl: 'https://www.brookfieldindiareit.in/investor-relations',
     exchangeQuoteUrl: 'https://www.nseindia.com/get-quotes/equity?symbol=BIRET',
@@ -212,11 +212,51 @@ export const reitsAndInvits: TrustAsset[] = [
     exchangeQuoteUrl: 'https://www.nseindia.com/get-quotes/equity?symbol=NXST',
     lastVerified: '2026-11-26',
   },
+  {
+    id: 'knowledge-realty-trust',
+    name: 'Knowledge Realty Trust',
+    ticker: 'KRT',
+    isin: 'INE1JAR25012',
+    sebiRegNo: 'IN/REIT/24-25/0006',
+    category: 'listed-reit',
+    sector: 'Grade-A Office Parks (multi-city)',
+    sponsor: 'Blackstone (BREP Asia) & Sattva Group',
+    manager: 'Knowledge Realty Office Management Services Pvt Ltd',
+    listedYear: 2025,
+    currentPrice: 111.30,
+    fiftyTwoWeekHigh: 129.07,
+    fiftyTwoWeekLow: 107.80,
+    navPerUnit: 101.00,
+    annualDistributionPerUnit: 6.60,
+    distributionYieldPct: 5.93,
+    minInvestment: 111,
+    aumCrores: 68863,
+    leasableAreaOrCapacity: '46.5M sq.ft (37.3M completed) across 29 assets in 6 cities',
+    occupancyPct: 93.0,
+    waleYears: 7.7,
+    creditRating: 'See NCD filings (ICRA/CRISIL)',
+    gearingPct: 18.0,
+    // Based on Q2 FY27 distribution mix (Interest 18%, Dividend 53%, Repayment 28%, Other ~1%).
+    // Post-TOLA 2026, SPV dividend is exempt for the unit holder regardless of SPV tax regime.
+    taxSplit: {
+      interestPct: 18,
+      dividendPct: 54,
+      dividendTaxFree: true,
+      returnOfCapitalPct: 28,
+    },
+    topTenants: ['Fortune 500 MNCs', 'Global Capability Centres', 'Domestic corporates'],
+    geography: ['Hyderabad', 'Mumbai', 'Bengaluru', 'Chennai', 'Gurugram', 'GIFT City (Ahmedabad)'],
+    summary: 'India\'s largest office REIT by market cap and leasable area, listed Aug 2025 with 46.5 msf across six cities, 93% committed occupancy and 7.7-year WALE.',
+    proofSourceLabel: 'KRT Q2 FY27 Earnings Update & Distribution History',
+    proofUrl: 'https://www.knowledgerealtytrust.com/investor-relations/distribution-history/distribution-history',
+    exchangeQuoteUrl: 'https://www.nseindia.com/get-quotes/equity?symbol=KRT',
+    lastVerified: '2026-12-09',
+  },
 
   // === 2. SEBI-REGISTERED SM-REITs (FRACTIONAL COMMERCIAL REAL ESTATE) ===
   {
     id: 'propshare-platina-sm-reit',
-    name: 'Property Share的投资 Trust - PropShare Platina (SM-REIT)',
+    name: 'Property Share Investment Trust - PropShare Platina (SM-REIT)',
     ticker: 'PSPLATINA',
     isin: 'INE10A125014',
     sebiRegNo: 'IN/SM-REIT/24-25/0001',

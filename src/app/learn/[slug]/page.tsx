@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import QuickAlertBox from '@/components/QuickAlertBox';
 import NextSteps from '@/components/NextSteps';
+import { SARFAESI_PROPERTY_COUNT_LABEL } from '@/data/siteStats';
 
 // Article metadata including dates (used for schema + sitemap accuracy)
 interface ArticleData {
@@ -513,13 +514,15 @@ REITs (Real Estate Investment Trusts) are companies that own and operate income-
 
 ## REITs in India
 
-Currently, there are **3 listed REITs** in India:
+Currently, there are **5 listed REITs** in India:
 
 | REIT | Focus | Listed Since |
 |------|-------|-------------|
 | Embassy Office Parks REIT | Office parks (Bangalore, Mumbai, Pune, Noida) | 2019 |
 | Mindspace Business Parks REIT | Office parks (Mumbai, Hyderabad, Chennai, Pune) | 2020 |
 | Brookfield India Real Estate Trust | Office parks (Mumbai, Gurugram, Noida, Kolkata) | 2021 |
+| Nexus Select Trust | Retail malls (14 cities) | 2023 |
+| Knowledge Realty Trust | Office parks (6 cities, 46.5 msf) | 2025 |
 
 ## How REITs Work
 
@@ -543,9 +546,11 @@ Currently, there are **3 listed REITs** in India:
 You need a demat account with any broker (Zerodha, Groww, ICICI Direct, etc.)
 
 ### Step 2: Search for REIT
-- Embassy REIT: 'EMBASSY' (NSE) / '542602' (BSE)
-- Mindspace REIT: 'MINDSPACE' (NSE) / '543217' (BSE)
-- Brookfield REIT: 'BIRET' (NSE) / '543261' (BSE)
+- Embassy REIT: 'EMBASSY' (NSE)
+- Mindspace REIT: 'MINDSPACE' (NSE)
+- Brookfield REIT: 'BIRET' (NSE)
+- Nexus Select Trust: 'NXST' (NSE)
+- Knowledge Realty Trust: 'KRT' (NSE)
 
 ### Step 3: Buy Units
 - Minimum investment: 1 unit (around ₹300-400 per unit)
@@ -559,9 +564,11 @@ You need a demat account with any broker (Zerodha, Groww, ICICI Direct, etc.)
 
 | Component | Tax Treatment |
 |-----------|--------------|
-| Dividends | Tax-free (if REIT pays tax on its income) |
-| Capital gains (STCG) | 15% (if sold within 1 year) |
-| Capital gains (LTCG) | 10% above ₹1L (if held >1 year) |
+| Dividend component | Exempt in unit-holder hands regardless of the SPV's tax regime (from 1 Apr 2026) |
+| Interest component | Taxed at your marginal slab rate (10% TDS) |
+| Return of capital | Reduces cost base; tax-deferred until unit sale |
+| Capital gains (STCG) | 20% (if sold within 12 months) |
+| Capital gains (LTCG) | 12.5% (if held over 12 months) |
 
 ## Pros of REITs
 -  Low minimum investment (₹300-400)
@@ -573,7 +580,7 @@ You need a demat account with any broker (Zerodha, Groww, ICICI Direct, etc.)
 
 ## Cons of REITs
 -  Limited to commercial real estate (no residential)
--  Only 3 REITs in India (limited choices)
+-  Only 5 REITs in India (limited choices)
 -  Low trading volume (can be hard to sell large quantities)
 -  Market volatility (units fluctuate like stocks)
 -  No control over property selection
@@ -1660,7 +1667,7 @@ Gold and real estate are the two most popular investment choices in India. Every
 -  No maintenance cost (SGBs)
 -  Inflation hedge
 -  Cultural value
--  SGBs give 2.5% interest + tax-free at maturity
+-  SGBs give 2.5% interest + capital-gains exemption at maturity (original subscribers only)
 -  No tenant/occupancy risk
 
 ### Cons
@@ -2253,10 +2260,10 @@ Taxes can eat 20-30% of your investment returns. Understanding tax rules helps y
 
 | Holding Period | Tax Type | Rate |
 |---------------|----------|------|
-| < 3 years | STCG | Slab rate |
-| > 3 years | LTCG | 20% with indexation |
+| < 24 months | STCG | Slab rate |
+| > 24 months | LTCG | 12.5% without indexation |
 
-**SGBs (Sovereign Gold Bonds):** Tax-free if held to maturity (8 years).
+**SGBs (Sovereign Gold Bonds):** From 1 Apr 2026, the maturity gain is exempt only for an individual who subscribed at the original issue and holds to the 8-year maturity. Secondary-market purchases and premature redemption are taxable (12.5% LTCG / slab STCG).
 
 ## Dividend Tax
 
@@ -2264,8 +2271,8 @@ Taxes can eat 20-30% of your investment returns. Understanding tax rules helps y
 |-----------|--------------|
 | Stocks | Taxed at slab rate (TDS 10% if >₹5,000) |
 | Mutual Funds | Taxed at slab rate |
-| REITs | Tax-free (if REIT pays tax) |
-| InvITs | Taxed at slab rate |
+| REITs | Dividend component exempt regardless of SPV regime; interest taxed at slab; RoC tax-deferred |
+| InvITs | Dividend component exempt; interest taxed at slab; RoC tax-deferred |
 | FDs | Taxed at slab rate (TDS 10% if >₹40,000) |
 
 ## Tax-Saving Investments (Section 80C)
@@ -2303,15 +2310,16 @@ Taxes can eat 20-30% of your investment returns. Understanding tax rules helps y
 - Same as P2P lending
 
 ### REITs
-- Dividends: Tax-free (if REIT pays tax)
-- Capital gains: STCG 15%, LTCG 10% above ₹1L
+- Dividends: Exempt regardless of the SPV's tax regime (from 1 Apr 2026)
+- Interest component: Taxed at slab rate
+- Capital gains: STCG 20%, LTCG 12.5%
 
 ### Fractional Real Estate
 - Rental income: Taxed at slab rate
-- Capital gains on sale: STCG (slab) if <2 years, LTCG 20% with indexation if >2 years
+- Capital gains on sale: STCG (slab) if <24 months, LTCG 12.5% if >24 months
 
 ### SARFAESI Properties
-- Capital gains on resale: STCG (slab) if <2 years, LTCG 20% with indexation if >2 years
+- Capital gains on resale: STCG (slab) if <24 months, LTCG 12.5% if >24 months
 - No special tax benefit
 
 ## Tax Planning Tips
@@ -2319,15 +2327,15 @@ Taxes can eat 20-30% of your investment returns. Understanding tax rules helps y
 1. **Use 80C fully** - invest ₹1.5L in ELSS/PPF/NPS
 2. **Use 80CCD(1B)** - additional ₹50K in NPS
 3. **Use 80D** - health insurance for self and parents
-4. **Hold equity for >1 year** - LTCG at 10% vs STCG at 15%
-5. **Harvest LTCG** - sell and reinvest to use ₹1L exemption annually
-6. **Use indexation** - for real estate and gold (20% with indexation)
-7. **Consider SGBs** - tax-free at maturity
+4. **Hold equity for >1 year** - LTCG at 12.5% vs STCG at 20%
+5. **Harvest LTCG** - sell and reinvest to use the ₹1.25L annual equity exemption
+6. **Check indexation rules** - 12.5% without indexation generally applies to post-Jul 2024 property and gold
+7. **Consider SGBs** - maturity gain exempt only for original subscribers who hold the full 8 years
 
 ## Common Tax Mistakes
 
 1. **Not declaring P2P interest** - it's taxable, even if no TDS
-2. **Selling equity within 1 year** - 15% STCG vs 10% LTCG
+2. **Selling equity within 1 year** - 20% STCG vs 12.5% LTCG
 3. **Not using 80C fully** - losing ₹1.5L deduction
 4. **Ignoring advance tax** - if tax liability > ₹10,000, pay advance tax
 5. **Not keeping records** - maintain purchase/sale records for capital gains
@@ -2532,7 +2540,7 @@ export default async function LearnArticlePage({ params }: { params: Promise<{ s
   // Determine contextual live screener widget based on article slug
   let screenerWidget = {
     badge: 'Hub 01 • Live SARFAESI Auction Screener',
-    title: 'Screen 4,200+ Bank-Seized Properties at 15-30% Below Market',
+    title: `Screen ${SARFAESI_PROPERTY_COUNT_LABEL} Bank-Seized Properties at 15-30% Below Market`,
     description:
       'Filter verified SBI, PNB, Union Bank, BoB, and HDFC foreclosure notices by city, reserve price, and State IGR circle-rate Deal Score.',
     ctaLabel: 'Open Live Auction Screener →',

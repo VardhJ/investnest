@@ -5,8 +5,10 @@ import { reitsAndInvits, calculatePostTaxTrustYield } from '@/data/reits-invits'
 import ActivityFeed from '@/components/ActivityFeed';
 import QuickAlertBox from '@/components/QuickAlertBox';
 import HomePostTaxTable from '@/components/HomePostTaxTable';
+import { SARFAESI_PROPERTY_COUNT_LABEL } from '@/data/siteStats';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.investnest.in';
+const assetClassCount = investmentProducts.length;
 
 export const metadata: Metadata = {
   title: {
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'InvestNest - Discover Investments Beyond Stocks & FDs',
     description:
-      'Explore 4,200+ SARFAESI bank-seized properties at 15-30% discount, SEBI REIT/SM-REIT/InvIT post-tax screener, and 17 asset classes in India.',
+      `Explore ${SARFAESI_PROPERTY_COUNT_LABEL} SARFAESI bank-seized properties at 15-30% discount, SEBI REIT/SM-REIT/InvIT post-tax screener, and ${assetClassCount} asset classes in India.`,
     url: siteUrl,
     siteName: 'InvestNest',
     locale: 'en_IN',
@@ -71,7 +73,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-5 text-base sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
-              Screen 4,200+ bank-seized SARFAESI properties at <span className="text-emerald-400 font-semibold">15-30% below market value</span>, compare post-tax NDCF yields on SEBI REITs, SM-REITs &amp; InvITs, and audit all 28 RBI NBFC-P2P licensees.
+              Screen {SARFAESI_PROPERTY_COUNT_LABEL} bank-seized SARFAESI properties at <span className="text-emerald-400 font-semibold">15-30% below market value</span>, compare post-tax NDCF yields on SEBI REITs, SM-REITs &amp; InvITs, and audit all 28 RBI NBFC-P2P licensees.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -116,7 +118,7 @@ export default function Home() {
                   SARFAESI Bank Auction Screener
                 </h2>
                 <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                  4,200+ active residential, commercial, and industrial foreclosures from SBI, PNB, Union Bank, BoB, and HDFC with circle-rate deal scores.
+                  {SARFAESI_PROPERTY_COUNT_LABEL} active residential, commercial, and industrial foreclosures from SBI, PNB, Union Bank, BoB, and HDFC with circle-rate deal scores.
                 </p>
               </div>
               <div className="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
