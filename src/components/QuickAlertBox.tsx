@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
 
 const CITIES = [
@@ -39,6 +40,7 @@ export default function QuickAlertBox({
   const [assetType, setAssetType] = useState(defaultAssetType || 'all');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [consent, setConsent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,6 +53,12 @@ export default function QuickAlertBox({
       return;
     }
 
+    if (!consent) {
+      setStatus('error');
+      setErrorMsg('Please accept the Privacy Policy to subscribe.');
+      return;
+    }
+
     setStatus('submitting');
     try {
       const res = await fetch('/api/lead-alerts', {
@@ -60,6 +68,8 @@ export default function QuickAlertBox({
           email: cleanEmail,
           city: city.slice(0, 50),
           asset_type: assetType.slice(0, 30),
+          consent: true,
+          source_path: typeof window !== 'undefined' ? window.location.pathname : undefined,
         }),
       });
       const data = await res.json();
@@ -71,6 +81,7 @@ export default function QuickAlertBox({
 
       setStatus('success');
       setEmail('');
+      setConsent(false);
       trackEvent('lead_alert_subscribed', {
         city,
         asset_type: assetType,
@@ -151,6 +162,22 @@ export default function QuickAlertBox({
               <p className="text-xs text-rose-400 font-medium">{errorMsg}</p>
             )}
 
+            <label className="flex items-start gap-2 text-[10px] leading-relaxed text-slate-400">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                className="mt-0.5 h-3 w-3 shrink-0 rounded border-slate-600 bg-slate-800 text-emerald-500 focus:ring-emerald-500"
+              />
+              <span>
+                I agree to the{' '}
+                <Link href="/privacy" className="text-emerald-400 underline hover:text-emerald-300">
+                  Privacy Policy
+                </Link>{' '}
+                and to receive these alerts. I can withdraw consent anytime.
+              </span>
+            </label>
+
             <button
               type="submit"
               disabled={status === 'submitting'}
@@ -159,7 +186,8 @@ export default function QuickAlertBox({
               {status === 'submitting' ? 'Activating Alert...' : 'Activate Free Auction Alert'}
             </button>
             <p className="text-[10px] text-slate-400 text-center">
-              No spam. Unsubscribe anytime in one click.
+              We use your email only for these alerts. Withdraw consent anytime at
+              privacy@investnest.in.
             </p>
           </form>
         )}
@@ -240,6 +268,21 @@ export default function QuickAlertBox({
                   {status === 'submitting' ? 'Saving...' : 'Get Free Alerts'}
                 </button>
               </div>
+              <label className="flex items-start gap-2 text-[10px] leading-relaxed text-slate-500">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 h-3 w-3 shrink-0 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                />
+                <span>
+                  I agree to the{' '}
+                  <Link href="/privacy" className="text-emerald-700 underline hover:text-emerald-800">
+                    Privacy Policy
+                  </Link>{' '}
+                  and to receive these alerts. I can withdraw consent anytime.
+                </span>
+              </label>
               {status === 'error' && errorMsg && (
                 <p className="text-xs text-rose-500 font-medium">{errorMsg}</p>
               )}

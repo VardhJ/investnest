@@ -241,8 +241,8 @@ class IBAPIParser:
             possession = (det.get('POSSESSION_NAME') or '').strip()
             ownership = (det.get('OWNERSHIP') or '').strip()
             deed = (det.get('DEED_NAME') or '').strip()
-            borrower = (det.get('BORROWER_NAME') or '').strip()
-            ao_detail = (det.get('AO_DETAIL') or '').strip()
+            # Borrower and authorised-officer names are personal data under the
+            # DPDP Act, 2023. They are intentionally not read or published.
             open_dt = (det.get('AUCTION_OPEN_DATE') or '').strip()
             bidding_url = (det.get('BIDDING_URL') or '').strip()
 
@@ -264,12 +264,11 @@ class IBAPIParser:
                 desc_parts.append(f"Address: {address}")
             if possession and possession != 'NA':
                 desc_parts.append(f"Possession: {possession}")
-            if ownership and ownership != 'NA':
-                desc_parts.append(f"Ownership: {ownership} ({deed})")
-            if borrower and borrower != 'NA':
-                desc_parts.append(f"Borrower: {borrower}")
-            if ao_detail and ao_detail not in ('NA', 'NA (-)'):
-                desc_parts.append(f"Authorized Officer: {ao_detail}")
+            # Publish tenure only (freehold/leasehold), never the owner's name.
+            if ownership and ownership != 'NA' and any(
+                tenure in ownership.lower() for tenure in ('freehold', 'leasehold')
+            ):
+                desc_parts.append(f"Ownership: {ownership.title()} ({deed})")
             if bidding_url and bidding_url.startswith('http'):
                 desc_parts.append(f"Bidding Portal: {bidding_url}")
 
@@ -778,8 +777,6 @@ class BaanknetParser:
                 desc_parts.append(src.get('address'))
             if possession_raw:
                 desc_parts.append(f"Possession: {possession_raw.title()}")
-            if src.get('borrowerName'):
-                desc_parts.append(f"Borrower: {src.get('borrowerName')}")
             if src.get('typeOfAction'):
                 desc_parts.append(f"Action Type: {src.get('typeOfAction')}")
             if src.get('inspectionStart') and src.get('inspectionEnd'):
